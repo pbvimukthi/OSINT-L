@@ -1,27 +1,139 @@
-# Dependencies
+# ==================================================
+# OSNIT-L | CV Generator & Record Manager
+# Git Ignore Configuration
+# ==================================================
+
+
+# --------------------------------------------------
+# 1. Dependencies & Package Managers
+# --------------------------------------------------
+
 /node_modules
 /.pnp
 .pnp.*
+/.npm
+/.yarn/cache
+/.yarn/unplugged
+/.yarn/build-state.yml
 
-# Next.js
+
+# --------------------------------------------------
+# 2. Next.js & Framework Build Files
+# --------------------------------------------------
+
 /.next/
 /out/
+/.vercel/
 
-# Production
-/build
 
-# Misc
-.DS_Store
+# --------------------------------------------------
+# 3. Production Build & Distribution
+# --------------------------------------------------
+
+/build/
+/dist/
+
+
+# --------------------------------------------------
+# 4. Environment Variables & Secrets
+# --------------------------------------------------
+
+.env
+.env.*
+!.env.example
+
 *.pem
+*.key
+*.crt
 
-# Debug
+
+# --------------------------------------------------
+# 5. TypeScript
+# --------------------------------------------------
+
+*.tsbuildinfo
+next-env.d.ts
+
+
+# --------------------------------------------------
+# 6. Logs & Debug Files
+# --------------------------------------------------
+
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-# Env files
-.env*
 
-# TypeScript
-*.tsbuildinfo
-next-env.d.ts
+# --------------------------------------------------
+# 7. IDEs & Code Editors
+# --------------------------------------------------
+
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+
+# --------------------------------------------------
+# 8. Operating System Files
+# --------------------------------------------------
+
+.DS_Store
+.DS_Store?
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+
+# --------------------------------------------------
+# 9. Temporary & Backup Files
+# --------------------------------------------------
+
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.swp
+*.swo
+*~
+
+
+# --------------------------------------------------
+# 10. Local Databases & Storage
+# --------------------------------------------------
+
+*.sqlite
+*.sqlite3
+*.db
+*.local
+
+
+# --------------------------------------------------
+# 11. Testing & Code Coverage
+# --------------------------------------------------
+
+/coverage/
+/.nyc_output/
+
+
+# --------------------------------------------------
+# 12. Cache & Tool-generated Files
+# --------------------------------------------------
+
+.turbo/
+.cache/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+
+
+# --------------------------------------------------
+# 13. OSNIT-L Generated Files
+# --------------------------------------------------
+
+/osnitl-backups/
+/generated-pdfs/
