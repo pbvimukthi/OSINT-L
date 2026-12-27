@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSNIT-L | CV Generator</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+body { background: #111; color: #e0e0e0; font-family: Arial, sans-serif; margin:0; padding:20px; }
+h1 { color:#ff00cc; margin-bottom:10px; }
+h2 { color:#ff77ff; margin-top:20px; margin-bottom:6px; }
+label { display:block; margin-top:12px; margin-bottom:4px; font-size:13px; color:#ff77ff; }
+input[type=text], input[type=number], input[type=date], select, textarea { width:100%; padding:8px; border-radius:6px; border:none; background:#222; color:#fff; box-sizing:border-box;}
+textarea { resize: vertical; min-height:50px; }
+.section { margin-top:20px; padding-top:10px; }
+.list-block { margin-bottom:10px; }
+.list-item { display:flex; gap:8px; margin-bottom:6px; }
+.list-item input { flex:1; }
+.remove-btn { background:#ff5c5c; color:white; border:none; padding:4px 6px; border-radius:5px; cursor:pointer; }
+.btn { padding:8px 12px; background:#ff00cc; border:none; color:#fff; border-radius:6px; cursor:pointer; margin-top:6px; }
+</style>
+</head>
+<body>
+
+<h1>OSNIT-L CV Generator</h1>
+
+<label>Profile Photo</label>
+<input type="file" id="profilePhoto" accept="image/*">
+
+<!-- Personal Identifiers -->
+<div class="section">
+<h2>Personal Identifiers</h2>
+<label>Full Name</label>
+<input type="text" id="fullName" placeholder="First Last">
+<label>Aliases / Usernames</label>
+<div id="aliases" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('aliases','Alias/Username')">+ Add Alias</button>
+<label>Date of Birth</label>
+<input type="date" id="dob" onchange="updateAge()">
+<label>Age</label>
+<input type="number" id="age" min="0" readonly>
+<label>Gender</label>
+<select id="gender">
+  <option value="">— Select —</option>
+  <option>Male</option>
+  <option>Female</option>
+  <option>Other</option>
+</select>
+<label>Nationality</label>
+<input type="text" id="nationality" placeholder="Country">
+</div>
+
+<!-- Location & Contact Info -->
+<div class="section">
+<h2>Location & Contact Information</h2>
+<label>Home / Previous Addresses</label>
+<div id="addresses" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('addresses','Address')">+ Add Address</button>
+<label>Phone Numbers</label>
+<div id="phones" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('phones','Phone')">+ Add Phone</button>
+<label>Email Addresses</label>
+<div id="emails" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('emails','Email')">+ Add Email</button>
+<label>GPS / Locations</label>
+<div id="locations" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('locations','Location')">+ Add Location</button>
+</div>
+
+<!-- Professional & Educational Background -->
+<div class="section">
+<h2>Professional & Educational Background</h2>
+<label>Employment History / Current Job</label>
+<div id="jobs" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('jobs','Job')">+ Add Job</button>
+<label>LinkedIn / Resume URLs</label>
+<div id="linkedin" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('linkedin','LinkedIn/Resume')">+ Add LinkedIn/Resume</button>
+<label>Academic Degrees / Institutions</label>
+<div id="degrees" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('degrees','Degree/Institution')">+ Add Degree</button>
+<label>Certifications / Awards</label>
+<div id="certs" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('certs','Certification/Award')">+ Add Certification/Award</button>
+</div>
+
+<!-- Online Presence -->
+<div class="section">
+<h2>Online Presence & Activity</h2>
+<label>Social Media Profiles</label>
+<div id="socials" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('socials','Social URL')">+ Add Social</button>
+<label>Blogs / Forum Posts / Reviews</label>
+<div id="blogs" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('blogs','Blog/Post')">+ Add Blog/Post</button>
+<label>Personal Websites / Portfolios</label>
+<div id="websites" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('websites','Website')">+ Add Website</button>
+<label>GitHub Repositories</label>
+<div id="github" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('github','GitHub')">+ Add GitHub</button>
+</div>
+
+<!-- Financial & Legal -->
+<div class="section">
+<h2>Financial & Legal Records</h2>
+<label>Property / Real Estate</label>
+<div id="properties" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('properties','Property/Real Estate')">+ Add Property</button>
+<label>Business Registrations / Affiliations</label>
+<div id="businesses" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('businesses','Business')">+ Add Business</button>
+<label>Court Records / Lawsuits</label>
+<div id="courts" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('courts','Court/Case')">+ Add Court Record</button>
+<label>Political Donations / Affiliations</label>
+<div id="politics" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('politics','Political Info')">+ Add Political Info</button>
+</div>
+
+<!-- Relationships & Interests -->
+<div class="section">
+<h2>Relationships & Social Circles</h2>
+<label>Family / Relatives</label>
+<div id="family" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('family','Family Member')">+ Add Family</button>
+<label>Friends / Connections</label>
+<div id="friends" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('friends','Friend/Connection')">+ Add Friend</button>
+<label>Relationship Status / Dating Profiles</label>
+<div id="relationships" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('relationships','Relationship')">+ Add Relationship</button>
+</div>
+
+<div class="section">
+<h2>Behavioral & Interest Insights</h2>
+<label>Hobbies / Interests</label>
+<div id="hobbies" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('hobbies','Hobby/Interest')">+ Add Hobby/Interest</button>
+<label>Travel History / Preferences</label>
+<div id="travel" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('travel','Travel Info')">+ Add Travel Info</button>
+<label>Shopping Habits / Wishlists</label>
+<div id="shopping" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('shopping','Shopping/Wishlist')">+ Add Shopping Info</button>
+<label>Opinions / Beliefs</label>
+<div id="beliefs" class="list-block"></div>
+<button type="button" class="btn" onclick="addField('beliefs','Opinion/Belief')">+ Add Opinion</button>
+</div>
+
+<div class="section">
+<h2>Extra Notes</h2>
+<textarea id="extraNotes" placeholder="Add any extra notes here..."></textarea>
+</div>
+
+<button type="button" class="btn" onclick="generatePDF()">Generate PDF</button>
+
+<script>
+function addField(containerId, placeholder) {
+  const container = document.getElementById(containerId);
+  const div = document.createElement('div');
+  div.className = 'list-item';
+  const input = document.createElement('input');
+  input.type='text';
+  input.placeholder=placeholder;
+  const remove = document.createElement('button');
+  remove.type='button';
+  remove.textContent='x';
+  remove.className='remove-btn';
+  remove.onclick=()=>div.remove();
+  div.appendChild(input);
+  div.appendChild(remove);
+  container.appendChild(div);
+}
+
+function updateAge(){
+  const dob=document.getElementById('dob').value;
+  if(dob){
+    const birth=new Date(dob);
+    const diffMs = Date.now() - birth.getTime();
+    const age = Math.floor(diffMs / (1000*60*60*24*365.25));
+    document.getElementById('age').value=age;
+  }
+}
+
+async function generatePDF(){
+  const jsPDF = window.jspdf.jsPDF;
+  const doc = new jsPDF();
+  
+  // OPTIMIZED: Columns closer together with better widths
+  const pageWidth = doc.internal.pageSize.width;
+  const pageHeight = doc.internal.pageSize.height;
+  const leftX = 12;    // Reduced left margin
+  const rightX = 108;  // Moved left to reduce gap (only 8mm between columns)
+  const columnWidth = 86; // Max width for text
+  const marginBottom = 15;
+  
+  let yLeft = 35;
+  let yRight = 35;
+
+  // Profile Photo (smaller to save space)
+  const fileInput = document.getElementById('profilePhoto');
+  if(fileInput.files.length > 0){
+    const file = fileInput.files[0];
+    const imgData = await new Promise(resolve => {
+      const reader = new FileReader();
+      reader.onload = e => resolve(e.target.result);
+      reader.readAsDataURL(file);
+    });
+    doc.addImage(imgData, 'JPEG', leftX, yLeft, 30, 30);
+  }
+
+  // Name at top
+  const fullName = document.getElementById('fullName').value || "Unnamed";
+  doc.setFontSize(16); 
+  doc.setFont(undefined, 'bold'); 
+  doc.setTextColor(0, 0, 0);
+  doc.text(fullName, pageWidth / 2, 22, {align: 'center'});
+  
+  yLeft += 35; 
+  yRight += 35;
+
+  function checkPageBreak(y) {
+    if(y > pageHeight - marginBottom) {
+      doc.addPage();
+      return 15;
+    }
+    return y;
+  }
+
+  function addSection(title, id, ypos, xpos, width) {
+    const container = document.getElementById(id);
+    const inputs = Array.from(container.getElementsByTagName('input'))
+      .map(i => i.value.trim())
+      .filter(v => v);
+    
+    if(inputs.length > 0) {
+      ypos = checkPageBreak(ypos);
+      
+      // Compact section header
+      doc.setFontSize(10); 
+      doc.setFont(undefined, 'bold');
+      doc.setTextColor(0, 0, 0);
+      doc.text(title, xpos, ypos);
+      ypos += 5;
+      
+      // Content
+      doc.setFontSize(9);
+      doc.setFont(undefined, 'normal');
+      
+      inputs.forEach(v => {
+        ypos = checkPageBreak(ypos);
+        const lines = doc.splitTextToSize("• " + v, width);
+        lines.forEach((line, index) => {
+          ypos = checkPageBreak(ypos);
+          doc.text(line, xpos, ypos);
+          ypos += 4;
+        });
+        ypos += 1;
+      });
+      ypos += 2;
+    }
+    return ypos;
+  }
+
+  function addSingleField(title, value, ypos, xpos, width) {
+    if(value) {
+      ypos = checkPageBreak(ypos);
+      doc.setFontSize(10);
+      doc.setFont(undefined, 'bold');
+      doc.text(title + ":", xpos, ypos);
+      ypos += 5;
+      
+      doc.setFontSize(9);
+      doc.setFont(undefined, 'normal');
+      const lines = doc.splitTextToSize(value.toString(), width);
+      lines.forEach(line => {
+        ypos = checkPageBreak(ypos);
+        doc.text(line, xpos, ypos);
+        ypos += 4;
+      });
+      ypos += 2;
+    }
+    return ypos;
+  }
+
+  // Personal info - Left Column
+  yLeft = addSingleField('Date of Birth', document.getElementById('dob').value, yLeft, leftX, columnWidth);
+  yLeft = addSingleField('Age', document.getElementById('age').value, yLeft, leftX, columnWidth);
+  yLeft = addSingleField('Gender', document.getElementById('gender').value, yLeft, leftX, columnWidth);
+  yLeft = addSingleField('Nationality', document.getElementById('nationality').value, yLeft, leftX, columnWidth);
+
+  // Left column sections
+  yLeft = addSection('Aliases / Usernames', 'aliases', yLeft, leftX, columnWidth);
+  yLeft = addSection('Addresses', 'addresses', yLeft, leftX, columnWidth);
+  yLeft = addSection('Phone Numbers', 'phones', yLeft, leftX, columnWidth);
+  yLeft = addSection('Email Addresses', 'emails', yLeft, leftX, columnWidth);
+  yLeft = addSection('Locations', 'locations', yLeft, leftX, columnWidth);
+  yLeft = addSection('Employment', 'jobs', yLeft, leftX, columnWidth);
+  yLeft = addSection('LinkedIn / Resume', 'linkedin', yLeft, leftX, columnWidth);
+  yLeft = addSection('Properties / Real Estate', 'properties', yLeft, leftX, columnWidth);
+  yLeft = addSection('Business Registrations', 'businesses', yLeft, leftX, columnWidth);
+  yLeft = addSection('Court Records', 'courts', yLeft, leftX, columnWidth);
+  yLeft = addSection('Political Donations', 'politics', yLeft, leftX, columnWidth);
+
+  // Right column sections  
+  yRight = addSection('Degrees / Institutions', 'degrees', yRight, rightX, columnWidth);
+  yRight = addSection('Certifications / Awards', 'certs', yRight, rightX, columnWidth);
+  yRight = addSection('Social Media', 'socials', yRight, rightX, columnWidth);
+  yRight = addSection('Blogs / Posts', 'blogs', yRight, rightX, columnWidth);
+  yRight = addSection('Websites / Portfolios', 'websites', yRight, rightX, columnWidth);
+  yRight = addSection('GitHub Repositories', 'github', yRight, rightX, columnWidth);
+  yRight = addSection('Family / Relatives', 'family', yRight, rightX, columnWidth);
+  yRight = addSection('Friends / Connections', 'friends', yRight, rightX, columnWidth);
+  yRight = addSection('Relationships / Dating', 'relationships', yRight, rightX, columnWidth);
+  yRight = addSection('Hobbies / Interests', 'hobbies', yRight, rightX, columnWidth);
+  yRight = addSection('Travel / Preferences', 'travel', yRight, rightX, columnWidth);
+  yRight = addSection('Shopping / Wishlists', 'shopping', yRight, rightX, columnWidth);
+  yRight = addSection('Opinions / Beliefs', 'beliefs', yRight, rightX, columnWidth);
+
+  // Extra Notes
+  const extraNotes = document.getElementById('extraNotes').value.trim();
+  if(extraNotes) {
+    if (yLeft <= yRight) {
+      yLeft = addSingleField('Extra Notes', extraNotes, yLeft, leftX, columnWidth);
+    } else {
+      yRight = addSingleField('Extra Notes', extraNotes, yRight, rightX, columnWidth);
+    }
+  }
+
+  // Footer
+  const totalPages = doc.getNumberOfPages();
+  for(let i = 1; i <= totalPages; i++) {
+    doc.setPage(i);
+    doc.setFontSize(7);
+    doc.setTextColor(120, 120, 120);
+    doc.text('Made with OSNIT-L by R3DF0X', 15, pageHeight - 8);
+  }
+
+  const fileName = fullName.replace(/\s+/g, '_') + '_CV.pdf';
+  doc.save(fileName);
+}
+</script>
+</body>
+</html>

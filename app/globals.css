@@ -1,0 +1,388 @@
+@import "tailwindcss";
+
+:root {
+  /* Base light palette */
+  --app-bg-light: #faf8fb;
+  --app-surface-light: #ffffff;
+  --app-subtle-light: #faf8fb;
+  --app-muted-light: #f4eff7;
+  --app-ink-light: #25212a;
+  --app-secondary-light: #77717d;
+  --app-muted-ink-light: #5b5563;
+  --app-placeholder-light: #9a93a2;
+  --app-border-light: #e7e1ea;
+  --app-border-soft-light: #f0eaf3;
+  --app-border-strong-light: #cfc6d4;
+  --app-border-hover-light: #b5a9bc;
+
+  --brand-primary-light: #e83e8c;
+  --brand-hover-light: #d92d7a;
+  --brand-active-light: #c3236b;
+  --brand-soft-light: #fce7f0;
+  --brand-soft-hover-light: #f9d6e6;
+  --brand-soft-active-light: #f5c5db;
+  --brand-soft-border-light: #f5cbe0;
+  --brand-ink-light: #b82368;
+
+  --contrast-bg-light: #25212a;
+  --contrast-hover-light: #3a3442;
+  --contrast-active-light: #1a171e;
+  --contrast-ink-light: #ffffff;
+
+  --danger-bg-light: #dc2626;
+  --danger-hover-light: #b91c1c;
+  --danger-active-light: #991b1b;
+  --danger-soft-light: #fef2f2;
+  --danger-border-light: #fecaca;
+  --danger-ink-light: #dc2626;
+
+  --warning-soft-light: #fffbeb;
+  --warning-border-light: #fde68a;
+  --warning-ink-light: #92400e;
+
+  --success-soft-light: #ecfdf5;
+  --success-border-light: #a7f3d0;
+  --success-ink-light: #047857;
+
+  /* Base dark palette */
+  --app-bg-dark: #121016;
+  --app-surface-dark: #1b1721;
+  --app-subtle-dark: #231e2b;
+  --app-muted-dark: #2b2535;
+  --app-ink-dark: #f4f0f7;
+  --app-secondary-dark: #afa6ba;
+  --app-muted-ink-dark: #d2cadb;
+  --app-placeholder-dark: #867c93;
+  --app-border-dark: #2f2839;
+  --app-border-soft-dark: #282231;
+  --app-border-strong-dark: #473e57;
+  --app-border-hover-dark: #605574;
+
+  --brand-primary-dark: #e83e8c;
+  --brand-hover-dark: #f0519a;
+  --brand-active-dark: #d92d7a;
+  --brand-soft-dark: #341928;
+  --brand-soft-hover-dark: #442034;
+  --brand-soft-active-dark: #542840;
+  --brand-soft-border-dark: #622d4a;
+  --brand-ink-dark: #ff8bc1;
+
+  --contrast-bg-dark: #f4f0f7;
+  --contrast-hover-dark: #e4dceb;
+  --contrast-active-dark: #d4c9de;
+  --contrast-ink-dark: #17131d;
+
+  --danger-bg-dark: #dc2626;
+  --danger-hover-dark: #ef4444;
+  --danger-active-dark: #b91c1c;
+  --danger-soft-dark: #32171b;
+  --danger-border-dark: #682932;
+  --danger-ink-dark: #fca5a5;
+
+  --warning-soft-dark: #2f2414;
+  --warning-border-dark: #614920;
+  --warning-ink-dark: #fcd34d;
+
+  --success-soft-dark: #132c23;
+  --success-border-dark: #215744;
+  --success-ink-dark: #6ee7b7;
+
+  /* Default (light) assignments + fallback for browsers without light-dark() */
+  --app-bg: var(--app-bg-light);
+  --app-surface: var(--app-surface-light);
+  --app-subtle: var(--app-subtle-light);
+  --app-muted: var(--app-muted-light);
+  --app-ink: var(--app-ink-light);
+  --app-secondary: var(--app-secondary-light);
+  --app-muted-ink: var(--app-muted-ink-light);
+  --app-placeholder: var(--app-placeholder-light);
+  --app-border: var(--app-border-light);
+  --app-border-soft: var(--app-border-soft-light);
+  --app-border-strong: var(--app-border-strong-light);
+  --app-border-hover: var(--app-border-hover-light);
+
+  --brand-primary: var(--brand-primary-light);
+  --brand-hover: var(--brand-hover-light);
+  --brand-active: var(--brand-active-light);
+  --brand-soft: var(--brand-soft-light);
+  --brand-soft-hover: var(--brand-soft-hover-light);
+  --brand-soft-active: var(--brand-soft-active-light);
+  --brand-soft-border: var(--brand-soft-border-light);
+  --brand-ink: var(--brand-ink-light);
+
+  --contrast-bg: var(--contrast-bg-light);
+  --contrast-hover: var(--contrast-hover-light);
+  --contrast-active: var(--contrast-active-light);
+  --contrast-ink: var(--contrast-ink-light);
+
+  --danger-bg: var(--danger-bg-light);
+  --danger-hover: var(--danger-hover-light);
+  --danger-active: var(--danger-active-light);
+  --danger-soft: var(--danger-soft-light);
+  --danger-border: var(--danger-border-light);
+  --danger-ink: var(--danger-ink-light);
+
+  --warning-soft: var(--warning-soft-light);
+  --warning-border: var(--warning-border-light);
+  --warning-ink: var(--warning-ink-light);
+
+  --success-soft: var(--success-soft-light);
+  --success-border: var(--success-border-light);
+  --success-ink: var(--success-ink-light);
+
+  --card-shadow:
+    0 1px 2px rgba(37, 33, 42, 0.04),
+    0 4px 16px rgba(37, 33, 42, 0.03);
+  --backdrop-color: rgba(37, 33, 42, 0.48);
+
+  /* Follow system preference by default and honor explicit <meta name="color-scheme"> override */
+  color-scheme: light dark;
+  accent-color: var(--brand-primary);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --app-bg: var(--app-bg-dark);
+    --app-surface: var(--app-surface-dark);
+    --app-subtle: var(--app-subtle-dark);
+    --app-muted: var(--app-muted-dark);
+    --app-ink: var(--app-ink-dark);
+    --app-secondary: var(--app-secondary-dark);
+    --app-muted-ink: var(--app-muted-ink-dark);
+    --app-placeholder: var(--app-placeholder-dark);
+    --app-border: var(--app-border-dark);
+    --app-border-soft: var(--app-border-soft-dark);
+    --app-border-strong: var(--app-border-strong-dark);
+    --app-border-hover: var(--app-border-hover-dark);
+    --brand-primary: var(--brand-primary-dark);
+    --brand-hover: var(--brand-hover-dark);
+    --brand-active: var(--brand-active-dark);
+    --brand-soft: var(--brand-soft-dark);
+    --brand-soft-hover: var(--brand-soft-hover-dark);
+    --brand-soft-active: var(--brand-soft-active-dark);
+    --brand-soft-border: var(--brand-soft-border-dark);
+    --brand-ink: var(--brand-ink-dark);
+    --contrast-bg: var(--contrast-bg-dark);
+    --contrast-hover: var(--contrast-hover-dark);
+    --contrast-active: var(--contrast-active-dark);
+    --contrast-ink: var(--contrast-ink-dark);
+    --danger-bg: var(--danger-bg-dark);
+    --danger-hover: var(--danger-hover-dark);
+    --danger-active: var(--danger-active-dark);
+    --danger-soft: var(--danger-soft-dark);
+    --danger-border: var(--danger-border-dark);
+    --danger-ink: var(--danger-ink-dark);
+    --warning-soft: var(--warning-soft-dark);
+    --warning-border: var(--warning-border-dark);
+    --warning-ink: var(--warning-ink-dark);
+    --success-soft: var(--success-soft-dark);
+    --success-border: var(--success-border-dark);
+    --success-ink: var(--success-ink-dark);
+    --card-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.28),
+      0 6px 20px rgba(0, 0, 0, 0.22);
+    --backdrop-color: rgba(8, 6, 12, 0.72);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  --card-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.28),
+    0 6px 20px rgba(0, 0, 0, 0.22);
+  --backdrop-color: rgba(8, 6, 12, 0.72);
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --app-bg: light-dark(var(--app-bg-light), var(--app-bg-dark));
+    --app-surface: light-dark(var(--app-surface-light), var(--app-surface-dark));
+    --app-subtle: light-dark(var(--app-subtle-light), var(--app-subtle-dark));
+    --app-muted: light-dark(var(--app-muted-light), var(--app-muted-dark));
+    --app-ink: light-dark(var(--app-ink-light), var(--app-ink-dark));
+    --app-secondary: light-dark(var(--app-secondary-light), var(--app-secondary-dark));
+    --app-muted-ink: light-dark(var(--app-muted-ink-light), var(--app-muted-ink-dark));
+    --app-placeholder: light-dark(var(--app-placeholder-light), var(--app-placeholder-dark));
+    --app-border: light-dark(var(--app-border-light), var(--app-border-dark));
+    --app-border-soft: light-dark(var(--app-border-soft-light), var(--app-border-soft-dark));
+    --app-border-strong: light-dark(var(--app-border-strong-light), var(--app-border-strong-dark));
+    --app-border-hover: light-dark(var(--app-border-hover-light), var(--app-border-hover-dark));
+
+    --brand-primary: light-dark(var(--brand-primary-light), var(--brand-primary-dark));
+    --brand-hover: light-dark(var(--brand-hover-light), var(--brand-hover-dark));
+    --brand-active: light-dark(var(--brand-active-light), var(--brand-active-dark));
+    --brand-soft: light-dark(var(--brand-soft-light), var(--brand-soft-dark));
+    --brand-soft-hover: light-dark(var(--brand-soft-hover-light), var(--brand-soft-hover-dark));
+    --brand-soft-active: light-dark(var(--brand-soft-active-light), var(--brand-soft-active-dark));
+    --brand-soft-border: light-dark(var(--brand-soft-border-light), var(--brand-soft-border-dark));
+    --brand-ink: light-dark(var(--brand-ink-light), var(--brand-ink-dark));
+
+    --contrast-bg: light-dark(var(--contrast-bg-light), var(--contrast-bg-dark));
+    --contrast-hover: light-dark(var(--contrast-hover-light), var(--contrast-hover-dark));
+    --contrast-active: light-dark(var(--contrast-active-light), var(--contrast-active-dark));
+    --contrast-ink: light-dark(var(--contrast-ink-light), var(--contrast-ink-dark));
+
+    --danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
+    --danger-hover: light-dark(var(--danger-hover-light), var(--danger-hover-dark));
+    --danger-active: light-dark(var(--danger-active-light), var(--danger-active-dark));
+    --danger-soft: light-dark(var(--danger-soft-light), var(--danger-soft-dark));
+    --danger-border: light-dark(var(--danger-border-light), var(--danger-border-dark));
+    --danger-ink: light-dark(var(--danger-ink-light), var(--danger-ink-dark));
+
+    --warning-soft: light-dark(var(--warning-soft-light), var(--warning-soft-dark));
+    --warning-border: light-dark(var(--warning-border-light), var(--warning-border-dark));
+    --warning-ink: light-dark(var(--warning-ink-light), var(--warning-ink-dark));
+
+    --success-soft: light-dark(var(--success-soft-light), var(--success-soft-dark));
+    --success-border: light-dark(var(--success-border-light), var(--success-border-dark));
+    --success-ink: light-dark(var(--success-ink-light), var(--success-ink-dark));
+  }
+}
+
+@theme inline {
+  --color-app-bg: var(--app-bg);
+  --color-app-surface: var(--app-surface);
+  --color-app-subtle: var(--app-subtle);
+  --color-app-muted: var(--app-muted);
+  --color-app-ink: var(--app-ink);
+  --color-app-secondary: var(--app-secondary);
+  --color-app-muted-ink: var(--app-muted-ink);
+  --color-app-placeholder: var(--app-placeholder);
+  --color-app-border: var(--app-border);
+  --color-app-border-soft: var(--app-border-soft);
+  --color-app-border-strong: var(--app-border-strong);
+  --color-app-border-hover: var(--app-border-hover);
+
+  --color-brand: var(--brand-primary);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-active: var(--brand-active);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-hover: var(--brand-soft-hover);
+  --color-brand-soft-active: var(--brand-soft-active);
+  --color-brand-soft-border: var(--brand-soft-border);
+  --color-brand-ink: var(--brand-ink);
+
+  --color-contrast-bg: var(--contrast-bg);
+  --color-contrast-hover: var(--contrast-hover);
+  --color-contrast-active: var(--contrast-active);
+  --color-contrast-ink: var(--contrast-ink);
+
+  --color-danger: var(--danger-bg);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-active: var(--danger-active);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-border: var(--danger-border);
+  --color-danger-ink: var(--danger-ink);
+
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-border: var(--warning-border);
+  --color-warning-ink: var(--warning-ink);
+
+  --color-success-soft: var(--success-soft);
+  --color-success-border: var(--success-border);
+  --color-success-ink: var(--success-ink);
+}
+
+/* CSS-driven theme toggle icon/label visibility (zero FOUC, zero hydration mismatch) */
+.theme-show-when-light {
+  display: inline-flex;
+}
+.theme-show-when-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-show-when-light {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-show-when-dark {
+    display: inline-flex;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-show-when-light {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-show-when-dark {
+  display: inline-flex;
+}
+
+@layer base {
+  html {
+    background-color: var(--app-bg);
+    color: var(--app-ink);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
+      "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--app-bg);
+    color: var(--app-ink);
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  /* High-contrast accessible focus indicator */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--brand-primary);
+    outline-offset: 2px;
+  }
+
+  /* Prevent iOS zoom on form inputs while respecting user font scaling */
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+}
+
+/* Native <dialog> modal scroll containment per modern web guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+  max-width: calc(100vw - 2rem);
+}
+
+dialog::backdrop {
+  background: var(--backdrop-color);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Visually hidden utility (accessible to screen readers; reveals on focus for skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle card surface shadow */
+.surface-card {
+  background-color: var(--app-surface);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--card-shadow);
+}
